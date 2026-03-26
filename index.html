@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday!</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  min-height:100vh;
+  background:#080010;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  overflow:hidden;
+}
+
+@keyframes twinkle{0%{opacity:.05;transform:scale(.8)}100%{opacity:.95;transform:scale(1.6)}}
+
+/* ── CARD ── */
+.card{
+  position:relative;z-index:10;text-align:center;
+  padding:38px 50px 38px;
+  background:linear-gradient(160deg,rgba(48,14,82,0.92) 0%,rgba(10,3,24,0.97) 100%);
+  border-radius:32px;
+  border:1px solid rgba(255,200,100,0.18);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 0 60px rgba(220,100,160,0.18),
+    0 0 120px rgba(100,20,180,0.14),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+  max-width:460px;width:93vw;
+}
+
+h4{
+  font-family:'Great Vibes',cursive;
+  font-size: clamp(2.4rem, 7.8vw, 4.2rem);   /* Better balanced sizes */
+  line-height: 1.05;
+  color:#f8d57e;
+  text-shadow: 
+    0 0 30px rgba(248, 213, 126, 0.65),
+    0 3px 10px rgba(0,0,0,0.5);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;   /* subtle improvement */
+}
+.subtitle{
+  font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-bottom:24px;font-weight:300;
+}
+
+/* ══════════════════════════════
+   CAKE SCENE
+══════════════════════════════ */
+.cake-scene{
+  display:flex;justify-content:center;align-items:flex-end;
+  margin-bottom:22px;
+  animation:cakeFloat 4s ease-in-out infinite;
+}
+@keyframes cakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.cake-glow{
+  display:flex;flex-direction:column;align-items:center;
+  filter:
+    drop-shadow(0 0 18px rgba(255,140,200,0.4))
+    drop-shadow(0 0 40px rgba(160,60,220,0.25))
+    drop-shadow(0 12px 24px rgba(0,0,0,0.55));
+}
+
+/* ── CANDLES ── */
+.candles-row{
+  display:flex;gap:24px;justify-content:center;
+  margin-bottom:-2px;position:relative;z-index:4;
+}
+.candle{display:flex;flex-direction:column;align-items:center;}
+
+/* flame wrapper */
+.fc{
+  width:22px;height:40px;
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+}
+
+/* FLAME */
+.flame{
+  position:absolute;bottom:0;
+  width:15px;height:26px;
+  border-radius:50% 50% 28% 28%/58% 58% 42% 42%;
+  background:radial-gradient(ellipse at 50% 96%,
+    #ffffff 0%,
+    #fff9b0 12%,
+    #ffd020 32%,
+    #ff8c00 60%,
+    rgba(255,30,0,.12) 85%,
+    transparent 100%);
+  transform-origin:50% 100%;
+  box-shadow:
+    0 0 7px 3px rgba(255,160,0,.75),
+    0 0 18px 6px rgba(255,80,0,.28);
+}
+#f1{animation:fk1 .31s ease-in-out infinite alternate;}
+#f2{animation:fk2 .24s ease-in-out infinite alternate;}
+#f3{animation:fk3 .37s ease-in-out infinite alternate;}
+#f4{animation:fk4 .28s ease-in-out infinite alternate;}
+@keyframes fk1{from{transform:scaleX(1.00)scaleY(1.00)rotate(-3deg)}to{transform:scaleX(.76)scaleY(1.22)rotate(4deg)}}
+@keyframes fk2{from{transform:scaleX(.85)scaleY(1.14)rotate(4deg)} to{transform:scaleX(1.15)scaleY(.85)rotate(-3deg)}}
+@keyframes fk3{from{transform:scaleX(1.07)scaleY(.90)rotate(-4deg)}to{transform:scaleX(.79)scaleY(1.18)rotate(3deg)}}
+@keyframes fk4{from{transform:scaleX(.90)scaleY(1.16)rotate(3deg)} to{transform:scaleX(1.13)scaleY(.83)rotate(-4deg)}}
+.flame.out{display:none;}
+
+/* sparkles */
+.sp{
+  position:absolute;border-radius:50%;pointer-events:none;opacity:0;
+  animation:spFly var(--d,.7s) var(--dl,0s) ease-out infinite;
+}
+@keyframes spFly{
+  0%{transform:translate(0,0)scale(1.1);opacity:.9;}
+  100%{transform:translate(var(--tx,0px),var(--ty,-20px))scale(0);opacity:0;}
+}
+
+/* smoke */
+.smoke{
+  display:none;position:absolute;bottom:3px;left:50%;
+  transform:translateX(-50%);
+  width:5px;height:28px;
+  background:linear-gradient(to top,rgba(210,210,210,.65),transparent);
+  border-radius:3px;
+  animation:smokeUp 1.3s ease-out forwards;
+}
+@keyframes smokeUp{
+  0%{opacity:.8;height:5px;filter:blur(1px);}
+  55%{opacity:.5;height:28px;filter:blur(2px);}
+  100%{opacity:0;height:36px;filter:blur(5px);}
+}
+
+/* wick */
+.wick{width:2px;height:7px;background:#1e0d00;border-radius:1px;margin-bottom:-1px;z-index:1;}
+
+/* candle body */
+.cbody{
+  width:14px;height:46px;
+  border-radius:5px 5px 3px 3px;
+  position:relative;overflow:hidden;
+}
+.cbody::before{
+  content:'';position:absolute;
+  top:0;left:3px;width:3px;height:100%;
+  background:rgba(255,255,255,.3);border-radius:2px;
+}
+.cbody::after{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:7px;background:rgba(0,0,0,.15);
+}
+.candle:nth-child(1) .cbody{background:linear-gradient(160deg,#ff9dd5,#c0306a);}
+.candle:nth-child(2) .cbody{background:linear-gradient(160deg,#9dd5ff,#2860d0);}
+.candle:nth-child(3) .cbody{background:linear-gradient(160deg,#fff09d,#c89018);}
+.candle:nth-child(4) .cbody{background:linear-gradient(160deg,#9dffda,#18c08a);}
+
+/* ══════════════════════════════
+   SVG CAKE BODY
+══════════════════════════════ */
+
+/* ── COUNTDOWN ── */
+#cdsec{margin-top:4px;}
+.blow{
+  font-size:clamp(.95rem,3.2vw,1.12rem);
+  color:#f5d6e8;font-weight:300;letter-spacing:.04em;
+  margin-bottom:10px;min-height:1.6em;
+}
+.nh{
+  font-size:1.55em;font-weight:600;
+  color:#f8d57e;text-shadow:0 0 14px rgba(248,213,126,.9);
+  display:inline-block;min-width:1.2ch;
+  font-family:'Great Vibes',cursive;
+}
+
+/* ring */
+.rw{position:relative;width:80px;height:80px;margin:0 auto;}
+.rw svg{transform:rotate(-90deg);}
+.rbg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:5;}
+.rfg{fill:none;stroke:#e8608a;stroke-width:5;stroke-linecap:round;
+     stroke-dasharray:207;stroke-dashoffset:0;}
+.rn{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:2.1rem;font-weight:600;color:#fff;
+  text-shadow:0 0 14px rgba(232,96,138,.9);line-height:1;
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* ── WISH ── */
+#wsec{display:none;animation:popIn .65s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.wb{font-family:'Great Vibes',cursive;font-size:clamp(2rem,7vw,3rem);color:#f8d57e;text-shadow:0 0 28px rgba(248,213,126,.75);margin-bottom:4px;}
+.ws{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px;}
+.pa{
+  display:inline-block;padding:10px 28px;border-radius:50px;
+  border:1.5px solid rgba(248,213,126,.4);
+  background:rgba(248,213,126,.07);
+  color:#f8d57e;font-family:'Cormorant Garamond',serif;
+  font-size:.88rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.pa:hover{background:rgba(248,213,126,.16);transform:translateY(-2px);box-shadow:0 6px 20px rgba(248,213,126,.18);}
+
+/* ── BALLOONS ── */
+.balloon{position:fixed;bottom:-180px;z-index:5;animation:bRise linear forwards;pointer-events:none;}
+.bball{width:48px;height:60px;border-radius:50% 50% 45% 45%/55% 55% 45% 45%;position:relative;}
+.bball::after{content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:inherit;filter:brightness(.7);}
+.bstr{width:1px;height:60px;background:rgba(255,255,255,.22);margin:0 auto;}
+@keyframes bRise{0%{transform:translateX(0)translateY(0);opacity:1}25%{transform:translateX(14px)translateY(-25vh)}50%{transform:translateX(-12px)translateY(-50vh)}75%{transform:translateX(16px)translateY(-75vh)}100%{transform:translateX(-8px)translateY(-115vh);opacity:0}}
+
+/* ── CONFETTI ── */
+.conf{position:fixed;pointer-events:none;z-index:999;animation:cFall linear forwards;}
+@keyframes cFall{0%{transform:translateY(-15px)rotate(0);opacity:1}100%{transform:translateY(110vh)rotate(900deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h4>Happy Birthday <p>Shiv Masaji!</h4>
+  <p class="subtitle">✦ &nbsp; wishing you a magical time ahead&nbsp; ✦</p>
+
+  <!-- CAKE -->
+  <div class="cake-scene">
+    <div class="cake-glow">
+
+      <!-- candles -->
+      <div class="candles-row">
+        <div class="candle">
+          <div class="fc" id="fc1"><div class="flame" id="f1"></div><div class="smoke" id="s1"></div></div>
+          <div class="wick"></div><div class="cbody"></div>
+        </div>
+        <div class="candle">
+          <div class="fc" id="fc2"><div class="flame" id="f2"></div><div class="smoke" id="s2"></div></div>
+          <div class="wick"></div><div class="cbody"></div>
+        </div>
+        <div class="candle">
+          <div class="fc" id="fc3"><div class="flame" id="f3"></div><div class="smoke" id="s3"></div></div>
+          <div class="wick"></div><div class="cbody"></div>
+        </div>
+        <div class="candle">
+          <div class="fc" id="fc4"><div class="flame" id="f4"></div><div class="smoke" id="s4"></div></div>
+          <div class="wick"></div><div class="cbody"></div>
+        </div>
+      </div>
+
+      <!-- SVG cake body -->
+      <svg width="260" height="164" viewBox="0 0 260 164" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- top tier: warm rose -->
+          <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f48aaa"/>
+            <stop offset="100%" stop-color="#a01848"/>
+          </linearGradient>
+          <!-- bottom tier: deep violet -->
+          <linearGradient id="gBot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9b59d8"/>
+            <stop offset="100%" stop-color="#3c0e82"/>
+          </linearGradient>
+          <!-- cream frosting -->
+          <linearGradient id="gFrost" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff9f2"/>
+            <stop offset="100%" stop-color="#ffe8cc"/>
+          </linearGradient>
+          <!-- gold plate -->
+          <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0d878"/>
+            <stop offset="50%" stop-color="#c8980a"/>
+            <stop offset="100%" stop-color="#8a6000"/>
+          </linearGradient>
+          <!-- side sheen -->
+          <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="rgba(255,255,255,0.0)"/>
+            <stop offset="30%"  stop-color="rgba(255,255,255,0.18)"/>
+            <stop offset="60%"  stop-color="rgba(255,255,255,0.06)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0.0)"/>
+          </linearGradient>
+          <!-- glow filter -->
+          <filter id="glow" x="-8%" y="-8%" width="116%" height="116%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="shadow" x="-4%" y="-4%" width="108%" height="120%">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="rgba(0,0,0,0.45)"/>
+          </filter>
+          <!-- clip so frosting blobs stay inside top edge -->
+          <clipPath id="clipTop">
+            <rect x="22" y="0" width="216" height="68" rx="8"/>
+          </clipPath>
+          <clipPath id="clipBot">
+            <rect x="5" y="0" width="250" height="76" rx="9"/>
+          </clipPath>
+        </defs>
+
+        <!-- ═══ TOP TIER ═══ -->
+        <rect x="22" y="4" width="216" height="64" rx="8" fill="url(#gTop)" filter="url(#shadow)"/>
+        <!-- sheen -->
+        <rect x="22" y="4" width="216" height="64" rx="8" fill="url(#gSheen)"/>
+        <!-- highlight strip top edge -->
+        <rect x="22" y="4" width="216" height="5" rx="4" fill="rgba(255,255,255,0.12)"/>
+        <!-- elegant thin stitch line -->
+        <line x1="34" y1="26" x2="246" y2="26" stroke="rgba(255,255,255,0.13)" stroke-width="1" stroke-dasharray="5 5"/>
+        <!-- gold star cluster decorations -->
+        <text x="62"  y="50" font-size="14" fill="#f8d57e" text-anchor="middle" filter="url(#glow)" opacity=".95">✦</text>
+        <text x="100" y="42" font-size="11" fill="#f8d57e" text-anchor="middle" opacity=".80">✦</text>
+        <text x="130" y="54" font-size="16" fill="#f8d57e" text-anchor="middle" filter="url(#glow)" opacity=".98">✦</text>
+        <text x="162" y="40" font-size="10" fill="#f8d57e" text-anchor="middle" opacity=".75">✦</text>
+        <text x="198" y="50" font-size="14" fill="#f8d57e" text-anchor="middle" filter="url(#glow)" opacity=".95">✦</text>
+        <!-- tiny pearl row bottom -->
+        <circle cx="42"  cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+        <circle cx="72"  cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+        <circle cx="102" cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+        <circle cx="130" cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+        <circle cx="158" cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+        <circle cx="188" cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+        <circle cx="218" cy="60" r="2.8" fill="rgba(255,255,255,.55)" filter="url(#glow)"/>
+
+        <!-- ═══ FROSTING BORDER between tiers ═══ -->
+        <!-- base band -->
+        <rect x="12" y="64" width="236" height="12" rx="3" fill="url(#gFrost)"/>
+        <!-- piped rosette drip blobs — organic, varied sizes -->
+        <ellipse cx="32"  cy="76" rx="13" ry="12" fill="url(#gFrost)"/>
+        <ellipse cx="64"  cy="78" rx="11" ry="13" fill="url(#gFrost)"/>
+        <ellipse cx="96"  cy="76" rx="12" ry="11" fill="url(#gFrost)"/>
+        <ellipse cx="128" cy="78" rx="13" ry="13" fill="url(#gFrost)"/>
+        <ellipse cx="160" cy="76" rx="11" ry="12" fill="url(#gFrost)"/>
+        <ellipse cx="192" cy="78" rx="12" ry="11" fill="url(#gFrost)"/>
+        <ellipse cx="224" cy="76" rx="11" ry="12" fill="url(#gFrost)"/>
+        <!-- tiny shine on each blob -->
+        <circle cx="28"  cy="72" r="3" fill="rgba(255,255,255,.5)"/>
+        <circle cx="60"  cy="73" r="2.5" fill="rgba(255,255,255,.5)"/>
+        <circle cx="92"  cy="72" r="3" fill="rgba(255,255,255,.5)"/>
+        <circle cx="124" cy="73" r="3" fill="rgba(255,255,255,.5)"/>
+        <circle cx="156" cy="72" r="2.5" fill="rgba(255,255,255,.5)"/>
+        <circle cx="188" cy="73" r="3" fill="rgba(255,255,255,.5)"/>
+        <circle cx="220" cy="72" r="2.5" fill="rgba(255,255,255,.5)"/>
+
+        <!-- ═══ BOTTOM TIER ═══ -->
+        <rect x="5" y="80" width="250" height="72" rx="9" fill="url(#gBot)" filter="url(#shadow)"/>
+        <rect x="5" y="80" width="250" height="72" rx="9" fill="url(#gSheen)"/>
+        <rect x="5" y="80" width="250" height="6"  rx="5" fill="rgba(255,255,255,0.10)"/>
+        <line x1="18" y1="104" x2="242" y2="104" stroke="rgba(255,255,255,0.10)" stroke-width="1" stroke-dasharray="6 6"/>
+        <!-- gold stars -->
+        <text x="48"  y="128" font-size="15" fill="#f8d57e" text-anchor="middle" filter="url(#glow)" opacity=".95">✦</text>
+        <text x="90"  y="120" font-size="11" fill="#f8d57e" text-anchor="middle" opacity=".78">✦</text>
+        <text x="130" y="132" font-size="17" fill="#f8d57e" text-anchor="middle" filter="url(#glow)" opacity="1">✦</text>
+        <text x="172" y="118" font-size="11" fill="#f8d57e" text-anchor="middle" opacity=".78">✦</text>
+        <text x="212" y="128" font-size="15" fill="#f8d57e" text-anchor="middle" filter="url(#glow)" opacity=".95">✦</text>
+        <!-- pearl row -->
+        <circle cx="28"  cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+        <circle cx="60"  cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+        <circle cx="92"  cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+        <circle cx="124" cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+        <circle cx="156" cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+        <circle cx="188" cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+        <circle cx="220" cy="140" r="3" fill="rgba(255,255,255,.42)" filter="url(#glow)"/>
+
+        <!-- ═══ GOLD PLATE ═══ -->
+        <!-- outer rim -->
+        <ellipse cx="130" cy="155" rx="132" ry="11" fill="url(#gPlate)" filter="url(#shadow)"/>
+        <!-- inner surface -->
+        <ellipse cx="130" cy="153" rx="126" ry="8"  fill="url(#gPlate)"/>
+        <!-- plate sheen -->
+        <ellipse cx="100" cy="151" rx="44"  ry="4"  fill="rgba(255,255,255,.22)"/>
+        <!-- rim edge line -->
+        <ellipse cx="130" cy="155" rx="132" ry="11" fill="none" stroke="rgba(180,130,10,0.5)" stroke-width="1"/>
+      </svg>
+
+    </div>
+  </div>
+  <!-- /cake -->
+
+  <!-- Countdown -->
+  <div id="cdsec">
+    <p class="blow">Blow the candles out in&nbsp;<span class="nh" id="nt">5</span></p>
+    <div class="rw">
+      <svg viewBox="0 0 80 80" width="80" height="80">
+        <circle class="rbg" cx="40" cy="40" r="33"/>
+        <circle class="rfg" id="rarc" cx="40" cy="40" r="33"/>
+      </svg>
+      <div class="rn" id="rn">5</div>
+    </div>
+  </div>
+
+  <!-- Wish -->
+  <div id="wsec">
+    <p class="wb">Janmadin ni shubecha!</p>
+    <p class="ws">May all your dreams come true</p>
+    <button class="pa" onclick="reset()">🔁 &nbsp;Paachu....Paachu !</button>
+  </div>
+
+</div>
+
+<script>
+/* ── STARS ── */
+(function(){
+  const style=document.createElement('style');
+  style.textContent='@keyframes twinkle{0%{opacity:.05;transform:scale(.8)}100%{opacity:.9;transform:scale(1.7)}}';
+  document.head.appendChild(style);
+  for(let i=0;i<140;i++){
+    const s=document.createElement('div');
+    const sz=(Math.random()*2.2+.4).toFixed(1);
+    s.style.cssText=`position:fixed;border-radius:50%;background:#fff;pointer-events:none;z-index:0;
+      width:${sz}px;height:${sz}px;
+      top:${(Math.random()*100).toFixed(1)}vh;left:${(Math.random()*100).toFixed(1)}vw;
+      animation:twinkle ${(Math.random()*2.5+1).toFixed(1)}s ${(Math.random()*4).toFixed(1)}s ease-in-out infinite alternate;`;
+    document.body.appendChild(s);
+  }
+})();
+
+/* ── SPARKLES ── */
+const spCols=['#ffe84d','#ffffff','#ffb700','#ff9500','#fff4aa','#ffd0f0'];
+function addSparkles(){
+  [1,2,3,4].forEach(n=>{
+    const fc=document.getElementById('fc'+n);
+    for(let i=0;i<4;i++){
+      const sp=document.createElement('div');
+      sp.className='sp';
+      const angle=Math.random()*360;
+      const dist=9+Math.random()*9;
+      const tx=Math.round(Math.cos(angle*Math.PI/180)*dist);
+      const ty=Math.round(-Math.abs(Math.sin(angle*Math.PI/180)*dist)-8);
+      sp.style.cssText=`--tx:${tx}px;--ty:${ty}px;--d:${(.5+Math.random()*.5).toFixed(2)}s;--dl:${(Math.random()*.8).toFixed(2)}s;
+        background:${spCols[Math.floor(Math.random()*spCols.length)]};
+        left:${3+Math.random()*10}px;top:${2+Math.random()*10}px;
+        width:${(Math.random()*3+2).toFixed(0)}px;height:${(Math.random()*3+2).toFixed(0)}px;`;
+      fc.appendChild(sp);
+    }
+  });
+}
+function clearSparkles(){ document.querySelectorAll('.sp').forEach(s=>s.remove()); }
+
+/* ══════════════════════════════
+   COUNTDOWN  via requestAnimationFrame
+   ring shrinks smoothly in real-time.
+   Number shown = seconds REMAINING (ceiling).
+   Candles blow at the EXACT frame elapsed >= 5s.
+══════════════════════════════ */
+const TOTAL=5;
+const CIRC=2*Math.PI*33;   // r=33 → 207.3
+let rafId=null, startTS=null, done=false;
+
+function startCountdown(){
+  done=false;
+  const arc=document.getElementById('rarc');
+  arc.style.strokeDasharray=CIRC;
+  arc.style.strokeDashoffset=0;
+  arc.style.stroke='#e8608a';
+  document.getElementById('rn').textContent=TOTAL;
+  document.getElementById('nt').textContent=TOTAL;
+  startTS=null;
+
+  function frame(ts){
+    if(!startTS) startTS=ts;
+    const elapsed=Math.min((ts-startTS)/1000, TOTAL);
+    const remaining=TOTAL-elapsed;
+
+    /* smooth ring */
+    arc.style.strokeDashoffset=(elapsed/TOTAL)*CIRC;
+    arc.style.stroke=remaining<=2?'#f8d57e':'#e8608a';
+
+    /* number = ceiling of remaining, but show 0 at end */
+    const shown=elapsed>=TOTAL ? 0 : Math.ceil(remaining);
+    document.getElementById('rn').textContent=shown;
+    document.getElementById('nt').textContent=shown;
+
+    if(elapsed<TOTAL){
+      rafId=requestAnimationFrame(frame);
+    } else if(!done){
+      done=true;
+      arc.style.strokeDashoffset=CIRC;
+      /* blow candles immediately — no timeout gap */
+      blowOut();
+    }
+  }
+  rafId=requestAnimationFrame(frame);
+}
+
+/* ── BLOW OUT — runs exactly when countdown hits 0 ── */
+function blowOut(){
+  clearSparkles();
+  [1,2,3,4].forEach((n,i)=>{
+    setTimeout(()=>{
+      document.getElementById('f'+n).classList.add('out');
+      const sm=document.getElementById('s'+n);
+      sm.style.display='block';
+      setTimeout(()=>{ sm.style.display='none'; },1300);
+    }, i*120);
+  });
+  /* show wish after last candle blows (3*120 + small buffer) */
+  setTimeout(showWish, 3*120+600);
+}
+
+/* ── WISH ── */
+function showWish(){
+  document.getElementById('cdsec').style.display='none';
+  document.getElementById('wsec').style.display='block';
+  confetti();
+  balloons();
+}
+
+/* ── BALLOONS ── */
+const bCols=[['#ff9dd5','#c0306a'],['#f8d57e','#b87010'],['#9dd5ff','#2860d0'],['#9dffda','#18c08a'],['#d0a0ff','#6020c0'],['#ffa88a','#c04020']];
+function balloons(){
+  for(let i=0;i<8;i++){
+    setTimeout(()=>{
+      const b=document.createElement('div');
+      b.className='balloon';
+      const c=bCols[Math.floor(Math.random()*bCols.length)];
+      const dur=(6+Math.random()*5).toFixed(1);
+      b.style.cssText=`left:${5+Math.random()*88}vw;animation-duration:${dur}s;`;
+      b.innerHTML=`<div class="bball" style="background:linear-gradient(135deg,${c[0]},${c[1]});box-shadow:0 0 16px ${c[0]}55;"></div><div class="bstr"></div>`;
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(),(parseFloat(dur)+.5)*1000);
+    },i*320);
+  }
+}
+
+/* ── CONFETTI ── */
+function confetti(){
+  const cols=['#f8d57e','#f26b8a','#b088ff','#60d394','#ff7070','#7ddcfc','#ffaa55'];
+  for(let i=0;i<110;i++){
+    const el=document.createElement('div');
+    el.className='conf';
+    const sz=(Math.random()*9+5).toFixed(0);
+    const dur=(Math.random()*2.2+2.2).toFixed(1);
+    const del=(Math.random()*1.5).toFixed(2);
+    el.style.cssText=`background:${cols[Math.floor(Math.random()*cols.length)]};width:${sz}px;height:${sz}px;left:${(Math.random()*100).toFixed(1)}vw;top:-12px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${dur}s;animation-delay:${del}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(parseFloat(dur)+parseFloat(del)+.5)*1000);
+  }
+}
+
+/* ── RESET ── */
+function reset(){
+  cancelAnimationFrame(rafId);
+  done=false;
+  document.querySelectorAll('.conf,.balloon,.sp').forEach(e=>e.remove());
+  [1,2,3,4].forEach(n=>{
+    document.getElementById('f'+n).classList.remove('out');
+    document.getElementById('s'+n).style.display='none';
+  });
+  document.getElementById('cdsec').style.display='block';
+  document.getElementById('wsec').style.display='none';
+  addSparkles();
+  startCountdown();
+}
+
+/* ── INIT ── */
+addSparkles();
+startCountdown();
+</script>
+</body>
+</html>
